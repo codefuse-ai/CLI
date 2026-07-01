@@ -1,14 +1,15 @@
 # CLI: Cross-Layer Injection for Deep Vision-Language Fusion
 
 <p align="center">
-    <img src="https://img.shields.io/badge/ECCV_2026-Submitted-blue" alt="ECCV 2026 Submitted">
+    <img src="https://img.shields.io/badge/ECCV_2026-Accepted-brightgreen" alt="ECCV 2026 Accepted">
     <a href="https://arxiv.org/abs/2601.10710"><img src="https://img.shields.io/badge/arXiv-2601.10710-b31b1b.svg" alt="arXiv"></a>
+    <a href="https://huggingface.co/codefuse-ai/CLI-7B"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF%20Models-CLI_7B_%7C_0.5B-yellow" alt="Hugging Face Models"></a>
     <img src="https://img.shields.io/badge/License-Apache_2.0-green.svg" alt="License">
     <img src="https://img.shields.io/badge/Python-3.8+-yellow.svg" alt="Python">
     <img src="https://img.shields.io/badge/PyTorch-2.1-red.svg" alt="PyTorch">
 </p>
 
-This is the official implementation of **"From One-to-One to Many-to-Many: Dynamic Cross-Layer Injection for Deep Vision-Language Fusion"** (submitted to ECCV 2026). [[arXiv]](https://arxiv.org/abs/2601.10710)
+This is the official implementation of **"From One-to-One to Many-to-Many: Dynamic Cross-Layer Injection for Deep Vision-Language Fusion"**, accepted to **ECCV 2026**. [[arXiv]](https://arxiv.org/abs/2601.10710)
 
 > **Abstract.** Vision-Language Models (VLMs) create a severe visual feature bottleneck by using a crude, asymmetric connection that links only the output of the vision encoder to the input of the large language model (LLM). We introduce **Cross-Layer Injection (CLI)**, a novel framework that forges a dynamic "many-to-many" bridge between the two modalities. CLI consists of two synergistic, parameter-efficient components: an **Adaptive Multi-Projection (AMP)** module that harmonizes features from diverse vision layers, and an **Adaptive Gating Fusion (AGF)** mechanism that empowers the LLM to selectively inject the most relevant visual information based on its real-time decoding context. We validate CLI on LLaVA-OneVision and LLaVA-1.5, demonstrating significant performance improvements across 28 diverse benchmarks.
 
@@ -24,6 +25,16 @@ This is the official implementation of **"From One-to-One to Many-to-Many: Dynam
 - **+19.06 Aggregate Score Gain**: Significant improvements across 28 benchmarks on LLaVA-OV-7B, with up to +6.5 on LLaVA-in-the-Wild, +4.7 on OCR-Bench, and +3.3 on MME.
 - **Architecture-Agnostic**: Validated on both LLaVA-OneVision (0.5B/7B) and LLaVA-1.5-7B, demonstrating broad applicability.
 - **Minimal Overhead**: Only 1.3% inference memory increase with marginal latency impact.
+
+## Models
+
+We release the trained CLI checkpoints on Hugging Face:
+
+| Model | Base VLM | Description | Checkpoint |
+|:---|:---|:---|:---:|
+| CLI-7B | LLaVA-OneVision-7B | Full-scale CLI model (Qwen2-7B + SigLIP) | [🤗 codefuse-ai/CLI-7B](https://huggingface.co/codefuse-ai/CLI-7B) |
+| CLI-0.5B | LLaVA-OneVision-0.5B | Lightweight CLI model (Qwen2-0.5B + SigLIP) | [🤗 codefuse-ai/CLI-0.5B](https://huggingface.co/codefuse-ai/CLI-0.5B) |
+
 
 ## Architecture
 
@@ -306,7 +317,7 @@ Measured per sample on MMBench (LLaVA-OV-7B):
 @article{chen2026cli,
     title={From One-to-One to Many-to-Many: Dynamic Cross-Layer Injection for Deep Vision-Language Fusion},
     author={Chen, Cheng and Guo, Yuyu and Zeng, Pengpeng and Song, Jingkuan and Di, Peng and Yu, Hang and Gao, Lianli},
-    journal={arXiv preprint arXiv:2601.10710},
+    booktitle={European Conference on Computer Vision (ECCV)},
     year={2026}
 }
 ```
